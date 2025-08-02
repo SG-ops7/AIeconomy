@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>مستشارك المالي</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;700&display=swap');
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Rubik', sans-serif;
+      background-color: #F2ECE4;
+      color: #025951;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 40px;
+      background-color: white;
+      border-bottom: 1px solid #eee;
+      position: relative;
+      height: 70px;
+    }
+
+    .logo-container {
+      position: absolute;
+      right: 40px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .logo {
+      height: 150px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 40px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links li a {
+      color: #32A69A;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    .nav-links li a:hover {
+      text-decoration: underline;
+    }
+
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    .highlight-intro {
+      font-size: 14px;
+      color: #4F685C;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+      opacity: 0.85;
+    }
+
+    .title {
+      font-size: 32px;
+      font-weight: bold;
+    }
+
+    .title span {
+      color: #8C7956;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: #025951;
+      margin-top: 10px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      margin-top: 30px;
+      border-radius: 14px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 80%;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .card h3 {
+      margin-bottom: 20px;
+      color: #025951;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .input-group input {
+      flex: 1;
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      background: #F2ECE4;
+      font-size: 16px;
+    }
+
+    button.analyze-btn {
+      width: 100%;
+      padding: 16px;
+      background-color: #025951;
+      color: white;
+      font-weight: bold;
+      font-size: 17px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button.analyze-btn:hover {
+      background-color: #014742;
+    }
+
+    .chatbot-button {
+      position: fixed;
+      bottom: 80px;
+      left: 20px;
+      background-color: #025951;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    footer {
+      background-color: #025951;
+      color: white;
+      text-align: center;
+      padding: 16px;
+      font-size: 14px;
+    }
+
+    /* ✅ قسم تعليقات العملاء */
+    .testimonials {
+      text-align: center;
+      margin: 60px auto 40px;
+      max-width: 1000px;
+    }
+
+    .testimonials h3 {
+      font-size: 22px;
+      margin-bottom: 25px;
+      color: #025951;
+    }
+
+    .testimonial-cards {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .testimonial {
+      background: white;
+      padding: 20px;
+      border-radius: 14px;
+      width: 250px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .testimonial .emoji {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    .testimonial h4 {
+      margin: 5px 0 10px;
+      font-size: 16px;
+      color: #025951;
+    }
+
+    .testimonial p {
+      font-size: 14px;
+      color: #333;
+    }
+
+    @media (max-width: 600px) {
+      .input-group {
+        flex-direction: column;
+      }
+
+      nav {
+        justify-content: center;
+        padding-left: 0;
+      }
+
+      .container {
+        padding: 20px;
+      }
+
+      .card {
+        padding: 20px;
+      }
+
+      .logo {
+        height: 32px;
+      }
+
+      .testimonial-cards {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-container">
+      <img class="logo" src="AIeconomy (1).png" alt="Logo">
+    </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#">الرئيسية</a></li>
+        <li><a href="#">من نحن</a></li>
+        <li><a href="#">مستشارك المالي</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="main">
+    <p id="highlightMessage" class="highlight-intro"></p>
+    <div class="title">ابدأ مستقبلك المالي<br/><span>بـ ثقة</span></div>
+    <p class="subtitle">
+      استخدم الذكاء الاصطناعي لتحليل دخلك ومصروفاتك، واحصل على توصيات ذكية للتوفير، الاستثمار، وإدارة الديون.
+    </p>
+
+    <div class="card">
+      <h3>💰 أدخل بياناتك المالية</h3>
+      <div class="input-group">
+        <input type="number" placeholder="الدخل الشهري" id="income">
+        <input type="number" placeholder="المصروفات الشهرية" id="expenses">
+      </div>
+      <button class="analyze-btn" onclick="analyze()">🔍 تحليل الآن</button>
+    </div>
+
+    <!-- ✅ قسم تعليقات العملاء -->
+    <div class="testimonials">
+      <h3>💬 ماذا قال عملاؤنا؟</h3>
+      <div class="testimonial-cards">
+        <div class="testimonial">
+          <div class="emoji">🧕</div>
+          <h4>سارة الشمراني </h4>
+          <p>ساعدني المستشار في تنظيم مصاريفي لأول مرة بحياتي!</p>
+        </div>
+        <div class="testimonial">
+          <div class="emoji">👦</div>
+          <h4>أحمد المقبول </h4>
+          <p>تحليل ذكي وسهل الفهم، أنصح به لكل من يريد البدء بالتوفير.</p>
+        </div>
+        <div class="testimonial">
+          <div class="emoji">😊</div>
+          <h4>سطام الغامدي  </h4>
+          <p>بفضل المنصة بدأت أول رحلة استثمارية لي، رائع جدًا!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="chatbot-button" onclick="openChat()">💬 مستشارك المالي</button>
+
+  <footer>
+    © 2025 <b>AIeconomy</b> – جميع الحقوق محفوظة.
+  </footer>
+
+  <script>
+    function analyze() {
+      const income = document.getElementById("income").value;
+      const expenses = document.getElementById("expenses").value;
+
+      if (!income || !expenses) {
+        alert("يرجى إدخال الدخل والمصروفات.");
+      } else {
+        localStorage.setItem("income", income);
+        localStorage.setItem("expenses", expenses);
+        window.location.href = "step2.html";
+      }
+    }
+
+    function openChat() {
+      alert("مساعد المحادثة قادم قريباً!");
+    }
+
+    // ✅ رسائل تحفيزية عشوائية
+    const messages = [
+      "✨ استثمر بذكاء • 💰 ادخر بثقة • 📈 خطط بنجاح",
+      "🚀 انطلق نحو الحرية المالية • 🧠 قرارات ذكية • 💡 مستقبل مشرق",
+      "💸 راقب مصاريفك • 📊 حسّن دخلك • 📌 حقق أهدافك",
+      "📆 نظم ميزانيتك • 🔍 اعرف أين تذهب أموالك • 🎯 اصنع الفرق"
+    ];
+    const randomIndex = Math.floor(Math.random() * messages.length);
+    document.getElementById("highlightMessage").textContent = messages[randomIndex];
+  </script>
+
+</body>
+</html>
